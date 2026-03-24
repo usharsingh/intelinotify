@@ -1,0 +1,180 @@
+.notifications-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ── Filter Card ────────────────────────────────────────── */
+.filter-card { margin-bottom: 1.75rem; }
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filter-count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── Notifications List ─────────────────────────────────── */
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* ── Notification Card ──────────────────────────────────── */
+.notification-card {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition-base);
+  cursor: pointer;
+  border-radius: var(--radius-xl);
+}
+
+.notification-card:hover {
+  transform: translateX(4px);
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+.notification-card.unread {
+  background: linear-gradient(135deg, rgba(99,102,241,0.07), rgba(139,92,246,0.04));
+  border-color: rgba(99,102,241,0.22);
+  box-shadow: 0 0 24px rgba(99,102,241,0.1);
+}
+
+.notification-indicator {
+  width: 3px;
+  background: transparent;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.notification-card.unread .notification-indicator {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.notification-content { flex: 1; padding: 1.25rem 1.5rem; min-width: 0; }
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.875rem;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.notification-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+
+/* ── Priority Badges ────────────────────────────────────── */
+.priority-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid;
+}
+
+.priority-badge.priority-high {
+  background: rgba(239,68,68,0.12);
+  color: #f87171;
+  border-color: rgba(239,68,68,0.28);
+  box-shadow: 0 0 12px rgba(239,68,68,0.2);
+  animation: pulse 2.5s infinite;
+}
+
+.priority-badge.priority-medium {
+  background: rgba(245,158,11,0.12);
+  color: #fbbf24;
+  border-color: rgba(245,158,11,0.28);
+  box-shadow: 0 0 10px rgba(245,158,11,0.15);
+}
+
+.priority-badge.priority-low {
+  background: rgba(16,185,129,0.12);
+  color: #34d399;
+  border-color: rgba(16,185,129,0.25);
+}
+
+/* ── Status Badges ──────────────────────────────────────── */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: 1px solid;
+}
+
+.status-badge.status-sent {
+  background: rgba(16,185,129,0.1);
+  color: #34d399;
+  border-color: rgba(16,185,129,0.2);
+}
+
+.status-badge.status-pending {
+  background: rgba(245,158,11,0.1);
+  color: #fbbf24;
+  border-color: rgba(245,158,11,0.2);
+}
+
+.status-badge.status-failed {
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  border-color: rgba(239,68,68,0.2);
+}
+
+.notification-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.notification-message {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 0.875rem;
+  word-break: break-word;
+}
+
+.notification-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.875rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.meta-label { font-weight: 700; }
+.meta-value { color: var(--primary-light); font-weight: 500; }
+
+.notification-actions { display: flex; gap: 0.625rem; flex-wrap: wrap; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .filter-grid { grid-template-columns: 1fr; }
+  .notification-header { flex-direction: column; align-items: flex-start; }
+  .notification-actions { flex-direction: column; width: 100%; }
+}

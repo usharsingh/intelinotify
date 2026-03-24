@@ -1,0 +1,29 @@
+feature_extraction:
+  keywords:
+  - breaking
+  - urgent
+  - important
+  - critical
+  - update
+  - new
+  - release
+  similarity_method: cosine
+  similarity_threshold: 0.8
+ml:
+  confidence_high_threshold: 0.8
+  confidence_medium_threshold: 0.5
+  min_training_samples: 100
+  model_path: models/classifier.pkl
+monitoring:
+  default_interval: 3600
+  max_retry_attempts: 3
+  request_timeout: 30
+  retry_backoff_factor: 2
+notification:
+  batch_window: 300
+  email_recipients: []
+  enable_email: true
+  enable_slack: true
+  enable_webhook: true
+  slack_webhook_url: null
+  webhook_url: null
